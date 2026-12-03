@@ -3,396 +3,648 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motorfest Pro Lab | Tuning & Grand Race Meta</title>
+  <meta name="theme-color" content="#080b12" />
+  <meta name="description" content="Motorfest Build Lab — vehicle tuning recommendations and Grand Race class directory." />
+  <title>Motorfest Build Lab | Performance & Tuning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --mf-yellow: #ffeb00;
-      --mf-magenta: #ff0055;
-      --mf-cyan: #00f0ff;
-      --mf-panel: rgba(12, 15, 22, 0.92);
-      --mf-card: rgba(20, 25, 36, 0.92);
-      --border-color: rgba(255, 235, 0, 0.35);
-      --text-main: #ffffff;
-      --text-muted: #a0aec0;
+      color-scheme: dark;
+      --bg: #080b12;
+      --surface: #101621;
+      --surface-2: #151e2b;
+      --surface-3: #1a2635;
+      --line: rgba(183, 202, 225, .12);
+      --line-strong: rgba(183, 202, 225, .2);
+      --text: #f3f6fb;
+      --muted: #91a0b4;
+      --muted-2: #66758a;
+      --accent: #d8fb45;
+      --accent-dark: #a8c52d;
+      --cyan: #64d9e8;
+      --red: #ff657a;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(0,0,0,.28);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif; }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      color: var(--text-main);
-      padding: 24px;
+      margin: 0;
       min-height: 100vh;
-      background: #0a0c12 url('https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed;
-      background-size: cover;
-      position: relative;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% -10%, rgba(100,217,232,.11), transparent 35%),
+        radial-gradient(ellipse at 5% 15%, rgba(216,251,69,.07), transparent 30%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
     }
 
-    /* Dark overlay without backdrop blur */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(8, 10, 15, 0.65);
-      z-index: -1;
-    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1440px, calc(100% - 56px)); margin: 0 auto; }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 16px;
-      border-bottom: 3px solid var(--mf-magenta);
-      margin-bottom: 24px;
-      background: var(--mf-panel);
-      padding: 16px 24px;
-      border-radius: 12px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 82px; border-bottom: 1px solid var(--line);
+      gap: 20px;
     }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      color: #0b1015; background: var(--accent); border-radius: 12px;
+      font: 900 23px "Barlow Condensed", sans-serif; transform: skew(-7deg);
+      box-shadow: 0 0 28px rgba(216,251,69,.18);
+    }
+    .brand-name { font: 800 23px/1 "Barlow Condensed", sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+    .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: 1.7px; text-transform: uppercase; margin-top: 5px; }
+    .topbar-right { display: flex; align-items: center; gap: 18px; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; letter-spacing: .7px; text-transform: uppercase; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(216,251,69,.65); }
+    .version { color: var(--muted-2); font-size: 11px; border: 1px solid var(--line); padding: 7px 10px; border-radius: 99px; }
 
+    .hero {
+      display: flex; justify-content: space-between; align-items: end; gap: 24px;
+      padding: 42px 0 30px;
+    }
+    .eyebrow { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 2.3px; text-transform: uppercase; }
     h1 {
-      font-size: 1.8rem;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--mf-yellow);
-      font-weight: 900;
-      text-shadow: 0 0 12px rgba(255, 235, 0, 0.4);
+      margin: 8px 0 7px; font: 800 clamp(36px, 5vw, 58px)/.98 "Barlow Condensed", sans-serif;
+      letter-spacing: .6px; text-transform: uppercase;
+    }
+    h1 span { color: var(--accent); }
+    .hero-copy { color: var(--muted); max-width: 610px; font-size: 13px; }
+    .hero-tag {
+      flex: 0 0 auto; padding: 11px 14px; border: 1px solid rgba(216,251,69,.25);
+      border-radius: 10px; color: var(--accent); background: rgba(216,251,69,.06);
+      font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
     }
 
-    .subtitle { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 1px; }
-
-    .stat-badge {
-      background: linear-gradient(135deg, var(--mf-magenta), #990033);
-      color: #fff;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); gap: 20px; align-items: start; padding-bottom: 50px; }
+    .panel {
+      background: linear-gradient(160deg, rgba(18,26,38,.97), rgba(13,19,29,.97));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
     }
-
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--mf-panel);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 20px 22px; border-bottom: 1px solid var(--line);
     }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--mf-yellow);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .panel-heading { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .panel-icon {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 10px; color: var(--accent); background: rgba(216,251,69,.09);
+      font-size: 16px;
     }
+    .panel-title { font: 700 21px/1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+    .panel-kicker { color: var(--muted-2); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+    .panel-body { padding: 22px; }
 
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    label { font-size: 0.75rem; color: var(--mf-cyan); text-transform: uppercase; font-weight: 700; letter-spacing: 1.5px; }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #aebbd0; font-size: 10px; font-weight: 800; letter-spacing: 1.25px; text-transform: uppercase; }
     input, select {
-      background: rgba(10, 12, 18, 0.95);
-      border: 1px solid rgba(0, 240, 255, 0.4);
-      color: #fff;
-      padding: 12px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      outline: none;
-      transition: all 0.2s ease;
+      width: 100%; min-height: 46px; border: 1px solid var(--line-strong);
+      border-radius: 10px; outline: none; padding: 0 13px;
+      background: #0b111a; color: var(--text); transition: border-color .18s, box-shadow .18s;
     }
+    input::placeholder { color: #59677a; }
+    input:focus, select:focus { border-color: rgba(216,251,69,.65); box-shadow: 0 0 0 3px rgba(216,251,69,.08); }
+    select { cursor: pointer; }
+    .field-hint { color: var(--muted-2); font-size: 10px; }
 
-    input:focus, select:focus {
-      border-color: var(--mf-yellow);
-      box-shadow: 0 0 10px rgba(255, 235, 0, 0.4);
+    .result-wrap { margin-top: 22px; border: 1px solid var(--line); background: rgba(5,9,15,.45); border-radius: 14px; overflow: hidden; }
+    .result-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 15px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.018);
     }
-
-    /* Pro Settings Sliders Box */
-    .pro-box {
-      background: var(--mf-card);
-      border: 1px solid var(--border-color);
-      border-left: 5px solid var(--mf-yellow);
-      padding: 16px;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .result-car { font: 700 20px/1.1 "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .6px; overflow-wrap: anywhere; }
+    .match-pill {
+      flex: 0 0 auto; border: 1px solid rgba(100,217,232,.28); color: var(--cyan);
+      background: rgba(100,217,232,.07); border-radius: 99px; padding: 6px 9px;
+      font-size: 9px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase;
     }
-
-    .slider-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    .match-pill.explicit { color: var(--accent); border-color: rgba(216,251,69,.3); background: rgba(216,251,69,.07); }
+    .result-meta { display: flex; flex-wrap: wrap; gap: 7px; padding: 12px 16px 0; }
+    .meta-chip { padding: 5px 8px; border-radius: 6px; background: var(--surface-3); color: #b6c3d5; font-size: 10px; }
+    .tune-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; padding: 8px 16px 14px; }
+    .tune-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.055); }
+    .tune-label { color: var(--muted); font-size: 11px; }
+    .tune-value { color: var(--cyan); font: 700 13px "DM Sans", sans-serif; text-align: right; white-space: nowrap; }
+    .result-actions { display: flex; gap: 9px; padding: 0 16px 16px; }
+    .btn {
+      min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--line-strong); border-radius: 9px; padding: 0 14px;
+      color: var(--text); background: var(--surface-3); font-size: 11px; font-weight: 800;
+      letter-spacing: .5px; text-transform: uppercase; transition: transform .15s, background .15s, border-color .15s;
     }
-
-    .slider-row span { color: var(--text-muted); font-weight: 500; }
-    .slider-val {
-      font-weight: 800;
-      color: var(--mf-cyan);
-      font-family: monospace;
-      font-size: 0.95rem;
-      text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    .btn:hover { transform: translateY(-1px); border-color: rgba(216,251,69,.45); }
+    .btn-primary { background: var(--accent); color: #10150a; border-color: var(--accent); }
+    .btn-primary:hover { background: #e5ff69; }
+    .btn:disabled { opacity: .55; cursor: wait; transform: none; }
+    .tip-box {
+      margin: 0 16px 16px; padding: 13px 14px; border-radius: 9px;
+      border: 1px solid rgba(216,251,69,.18); background: rgba(216,251,69,.045);
     }
+    .tip-label { color: var(--accent); font-size: 9px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 5px; }
+    .tip-text { color: #c4cfdd; font-size: 11px; line-height: 1.6; }
+    .disclaimer { color: var(--muted-2); font-size: 10px; line-height: 1.5; margin-top: 8px; }
+    .assist-section { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; padding: 15px; background: rgba(255,255,255,.018); }
+    .assist-heading { font: 700 17px "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+    .assist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .assist-item { display: flex; justify-content: space-between; gap: 10px; padding: 10px; border-radius: 8px; background: #0b111a; }
+    .assist-item span { color: var(--muted); font-size: 10px; }
+    .assist-item strong { color: var(--accent); font-size: 10px; text-align: right; }
 
-    .assist-box {
-      background: rgba(255, 0, 85, 0.12);
-      border: 1px solid var(--mf-magenta);
-      border-radius: 8px;
-      padding: 14px;
-      font-size: 0.82rem;
+    .directory-tools { display: flex; gap: 9px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+    .directory-tools input { min-height: 40px; font-size: 11px; }
+    .directory-tools select { width: 150px; flex: 0 0 150px; min-height: 40px; font-size: 11px; }
+    .directory { max-height: 820px; overflow: auto; padding: 16px 18px 20px; scrollbar-width: thin; scrollbar-color: #344255 transparent; }
+    .class-section + .class-section { margin-top: 16px; }
+    .class-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 1px 9px; border-bottom: 1px solid var(--line); margin-bottom: 9px; }
+    .class-name { color: var(--accent); font: 700 19px "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+    .class-count { color: var(--muted-2); font-size: 9px; letter-spacing: .8px; text-transform: uppercase; }
+    .car-card { padding: 12px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; background: rgba(5,9,15,.48); }
+    .car-card + .car-card { margin-top: 8px; }
+    .car-card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+    .car-name { color: #edf2f8; font-size: 12px; font-weight: 800; }
+    .car-type { flex: 0 0 auto; max-width: 48%; color: var(--cyan); font-size: 9px; font-weight: 800; text-align: right; text-transform: uppercase; letter-spacing: .6px; }
+    .car-description { color: var(--muted); font-size: 10px; line-height: 1.55; margin-top: 6px; }
+    .empty-state, .loading-state, .error-state { padding: 24px 14px; text-align: center; color: var(--muted); font-size: 12px; }
+    .error-state { color: #ff9aa8; }
+    .footer { display: flex; justify-content: space-between; gap: 18px; padding: 18px 0 28px; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 10px; }
+    .footer strong { color: #b8c4d4; font-weight: 700; }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .directory { max-height: 650px; }
     }
-
-    .assist-title {
-      font-weight: 800;
-      color: var(--mf-magenta);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 30px, 1440px); }
+      .topbar { min-height: 70px; }
+      .brand-name { font-size: 20px; }
+      .brand-sub { font-size: 8px; letter-spacing: 1px; }
+      .version { display: none; }
+      .hero { display: block; padding: 32px 0 22px; }
+      .hero-tag { display: inline-flex; margin-top: 16px; }
+      .panel-head { padding: 17px; }
+      .panel-body { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .tune-grid { grid-template-columns: 1fr; }
+      .result-top { align-items: start; flex-direction: column; }
+      .match-pill { align-self: flex-start; }
+      .directory-tools { flex-direction: column; }
+      .directory-tools select { width: 100%; flex-basis: auto; }
+      .assist-grid { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; }
     }
-
-    /* Meta Directory Styling */
-    .meta-class-section {
-      background: var(--mf-card);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .meta-class-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--mf-yellow);
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .car-meta-card {
-      background: rgba(10, 12, 18, 0.75);
-      border-left: 4px solid var(--mf-cyan);
-      padding: 10px 12px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .car-meta-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .car-meta-type {
-      font-size: 0.75rem;
-      color: var(--mf-magenta);
-      text-transform: uppercase;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .car-meta-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      line-height: 1.4;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div>
-      <h1>Motorfest Pro Lab</h1>
-      <div class="subtitle">Vehicle Dynamics Engine & Grand Race Meta Directory</div>
-    </div>
-    <div class="stat-badge">Festival Spec</div>
-  </header>
-
-  <div class="grid">
-    
-    <!-- LEFT: PRO SETTINGS CONFIGURATOR -->
-    <div class="card">
-      <div class="card-title">Pro Settings Configurator</div>
-
-      <div class="form-group">
-        <label>Vehicle Name</label>
-        <input type="text" id="carName" value="Gordon Murray Automotive T.50" placeholder="Type vehicle name..." oninput="fetchProSettings()" />
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Motorfest Build Lab home">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-name">Motorfest Build Lab</div>
+          <div class="brand-sub">Performance engineering suite</div>
+        </div>
+      </a>
+      <div class="topbar-right">
+        <div class="status"><span class="status-dot" id="serviceDot"></span><span id="serviceStatus">Connecting to API</span></div>
+        <div class="version">BUILD LAB / 01</div>
       </div>
+    </header>
 
-      <div class="form-grid-3">
-        <div class="form-group">
-          <label>Drivetrain</label>
-          <select id="drivetrain" onchange="fetchProSettings()">
-            <option value="RWD">RWD</option>
-            <option value="AWD">AWD</option>
-            <option value="FWD">FWD</option>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Vehicle dynamics · Race intelligence</div>
+        <h1>Build smarter. <span>Drive faster.</span></h1>
+        <p class="hero-copy">Configure your vehicle, generate a tuning baseline and explore class recommendations for Grand Race. A clean workspace for your next build.</p>
+      </div>
+      <div class="hero-tag">Festival specification</div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel" aria-labelledby="configTitle">
+        <div class="panel-head">
+          <div class="panel-heading">
+            <div class="panel-icon">⌁</div>
+            <div>
+              <div class="panel-title" id="configTitle">Pro settings configurator</div>
+              <div class="panel-kicker">Vehicle setup / dynamic recommendations</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="carName">Vehicle name</label>
+              <input type="text" id="carName" value="Gordon Murray Automotive T.50" placeholder="Enter vehicle name" autocomplete="off" maxlength="100" />
+              <span class="field-hint">Enter the vehicle you want to build.</span>
+            </div>
+            <div class="field">
+              <label for="drivetrain">Drivetrain</label>
+              <select id="drivetrain">
+                <option value="RWD">Rear-wheel drive (RWD)</option>
+                <option value="AWD">All-wheel drive (AWD)</option>
+                <option value="FWD">Front-wheel drive (FWD)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="engineLayout">Engine layout</label>
+              <select id="engineLayout">
+                <option value="Mid-Engine">Mid-engine</option>
+                <option value="Front-Engine">Front-engine</option>
+                <option value="Rear-Engine">Rear-engine</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="category">Vehicle discipline / category</label>
+              <select id="category">
+                <option value="Hypercar">Hypercar</option>
+                <option value="Street Tier 2">Street Tier 2</option>
+                <option value="Street Tier 1">Street Tier 1</option>
+                <option value="Racing">Racing</option>
+                <option value="Alpha GP">Alpha GP</option>
+                <option value="Drift">Drift</option>
+                <option value="Rally / Rally Raid">Rally / Rally Raid</option>
+              </select>
+            </div>
+          </div>
+
+          <section class="result-wrap" aria-live="polite" aria-label="Tuning recommendations">
+            <div class="result-top">
+              <div class="result-car" id="proCarName">Gordon Murray Automotive T.50</div>
+              <div class="match-pill" id="matchBadge">Loading setup</div>
+            </div>
+            <div class="result-meta" id="resultMeta">
+              <span class="meta-chip">Awaiting vehicle data</span>
+            </div>
+            <div class="loading-state" id="tuneLoading">Generating your setup…</div>
+            <div class="tune-grid" id="tuneGrid" hidden>
+              <div class="tune-row"><span class="tune-label">Front anti-roll bar</span><strong class="tune-value" id="barArbFront">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Rear anti-roll bar</span><strong class="tune-value" id="barArbRear">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Front springs</span><strong class="tune-value" id="barSpringFront">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Rear springs</span><strong class="tune-value" id="barSpringRear">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Front dampers</span><strong class="tune-value" id="barDamperFront">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Rear dampers</span><strong class="tune-value" id="barDamperRear">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Aero downforce</span><strong class="tune-value" id="barAero">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Brake balance</span><strong class="tune-value" id="barBrake">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Gear ratio</span><strong class="tune-value" id="barGears">—</strong></div>
+              <div class="tune-row"><span class="tune-label">Steering sensitivity</span><strong class="tune-value" id="barSteer">—</strong></div>
+            </div>
+            <div class="error-state" id="tuneError" hidden></div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="copyTuneBtn" type="button" disabled>Copy setup</button>
+              <button class="btn" id="refreshTuneBtn" type="button">Refresh setup</button>
+            </div>
+            <div class="tip-box" id="tipBox" hidden>
+              <div class="tip-label">Setup notes</div>
+              <div class="tip-text" id="proTips"></div>
+              <div class="disclaimer" id="proDisclaimer"></div>
+            </div>
+          </section>
+
+          <section class="assist-section">
+            <div class="assist-heading">Recommended driving assists</div>
+            <div class="assist-grid">
+              <div class="assist-item"><span>Traction control</span><strong id="astTC">—</strong></div>
+              <div class="assist-item"><span>ABS</span><strong id="astABS">—</strong></div>
+              <div class="assist-item"><span>ESP</span><strong id="astESP">—</strong></div>
+              <div class="assist-item"><span>Countersteer assist</span><strong id="astCounter">—</strong></div>
+              <div class="assist-item"><span>Transmission</span><strong id="astGear">—</strong></div>
+            </div>
+            <p class="disclaimer">Assists are starting recommendations. Adjust them to your controller, driving style and comfort level.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="directoryTitle">
+        <div class="panel-head">
+          <div class="panel-heading">
+            <div class="panel-icon">✦</div>
+            <div>
+              <div class="panel-title" id="directoryTitle">Grand Race meta directory</div>
+              <div class="panel-kicker">Class picks / vehicle intelligence</div>
+            </div>
+          </div>
+          <span class="class-count" id="vehicleCount">Loading</span>
+        </div>
+        <div class="directory-tools">
+          <input type="search" id="metaSearch" placeholder="Search vehicles or descriptions…" aria-label="Search meta vehicles" />
+          <select id="classFilter" aria-label="Filter by class">
+            <option value="">All classes</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label>Engine Layout</label>
-          <select id="engineLayout" onchange="fetchProSettings()">
-            <option value="Mid-Engine">Mid-Engine</option>
-            <option value="Front-Engine">Front-Engine</option>
-            <option value="Rear-Engine">Rear-Engine</option>
-          </select>
+        <div class="directory" id="metaContainer">
+          <div class="loading-state">Loading vehicle directory…</div>
         </div>
+      </section>
+    </main>
 
-        <div class="form-group">
-          <label>Discipline</label>
-          <select id="category" onchange="fetchProSettings()">
-            <option value="Hypercar">Hypercar</option>
-            <option value="Street Tier 2">Street Tier 2</option>
-            <option value="Street Tier 1">Street Tier 1</option>
-            <option value="Racing">Racing</option>
-            <option value="Alpha GP">Alpha GP</option>
-            <option value="Drift">Drift</option>
-            <option value="Rally / Rally Raid">Rally / Raid</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- IN-GAME SLIDERS -->
-      <div class="pro-box">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span id="proCarName" style="font-weight:800; color:var(--mf-yellow); text-transform:uppercase; font-size:1rem;">Gordon Murray Automotive T.50</span>
-          <span id="matchBadge" style="font-size:0.75rem; color:var(--mf-cyan); font-weight:800; letter-spacing:1px;">[CALCULATED TUNE]</span>
-        </div>
-        
-        <div style="display:flex; flex-direction:column; gap:2px; margin-top:6px;">
-          <div class="slider-row"><span>Front Anti-Roll Bar (ARB):</span> <div class="slider-val" id="barArbFront">--</div></div>
-          <div class="slider-row"><span>Rear Anti-Roll Bar (ARB):</span> <div class="slider-val" id="barArbRear">--</div></div>
-          <div class="slider-row"><span>Front Springs:</span> <div class="slider-val" id="barSpringFront">--</div></div>
-          <div class="slider-row"><span>Rear Springs:</span> <div class="slider-val" id="barSpringRear">--</div></div>
-          <div class="slider-row"><span>Front Dampers:</span> <div class="slider-val" id="barDamperFront">--</div></div>
-          <div class="slider-row"><span>Rear Dampers:</span> <div class="slider-val" id="barDamperRear">--</div></div>
-          <div class="slider-row"><span>Aero Downforce:</span> <div class="slider-val" id="barAero">--</div></div>
-          <div class="slider-row"><span>Brake Balance:</span> <div class="slider-val" id="barBrake">--</div></div>
-          <div class="slider-row"><span>Gear Ratio:</span> <div class="slider-val" id="barGears">--</div></div>
-          <div class="slider-row"><span>Steering Sensitivity:</span> <div class="slider-val" id="barSteer">--</div></div>
-        </div>
-
-        <div style="font-size:0.8rem; color: var(--mf-yellow); margin-top: 6px; border-top:1px dashed rgba(255,255,255,0.15); padding-top:8px; line-height:1.4;" id="proTips">
-          --
-        </div>
-      </div>
-
-      <!-- DIFFICULTY & DRIVING ASSISTS -->
-      <div class="assist-box">
-        <div class="assist-title">Recommended Driving Assists</div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-          <div>Traction Control: <strong style="color:#fff;" id="astTC">OFF</strong></div>
-          <div>ABS: <strong style="color:#fff;" id="astABS">ON</strong></div>
-          <div>ESP: <strong style="color:#fff;" id="astESP">OFF</strong></div>
-          <div>Transmission: <strong style="color:#fff;" id="astGear">Manual</strong></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT: GRAND RACE META DIRECTORY -->
-    <div class="card">
-      <div class="card-title">
-        Grand Race Meta Cars
-        <span style="font-size:0.8rem; color: var(--text-muted);">Class Picks</span>
-      </div>
-
-      <div id="metaContainer" style="max-height: 650px; overflow-y: auto; padding-right: 4px;"></div>
-    </div>
-
+    <footer class="footer">
+      <div><strong>MOTORFEST BUILD LAB</strong> &nbsp;·&nbsp; Community tuning workspace</div>
+      <div>Recommendations are baselines, not guaranteed fastest setups.</div>
+    </footer>
   </div>
 
   <script>
-    let debounceTimer;
+    "use strict";
 
-    async function init() {
-      fetchProSettings();
-      loadMetaDirectory();
+    const $ = (id) => document.getElementById(id);
+    const tuneFields = {
+      arbFront: "barArbFront",
+      arbRear: "barArbRear",
+      springFront: "barSpringFront",
+      springRear: "barSpringRear",
+      damperFront: "barDamperFront",
+      damperRear: "barDamperRear",
+      aeroDownforce: "barAero",
+      brakeBalance: "barBrake",
+      gearRatio: "barGears",
+      steeringSensitivity: "barSteer"
+    };
+
+    let debounceTimer = null;
+    let activeTuneController = null;
+    let latestTune = null;
+    let metaDatabase = {};
+
+    function setServiceStatus(online) {
+      $("serviceStatus").textContent = online ? "API connected" : "API unavailable";
+      $("serviceDot").style.background = online ? "var(--accent)" : "var(--red)";
+      $("serviceDot").style.boxShadow = online
+        ? "0 0 12px rgba(216,251,69,.65)"
+        : "0 0 12px rgba(255,101,122,.55)";
+    }
+
+    function setTuneLoading(isLoading) {
+      $("tuneLoading").hidden = !isLoading;
+      $("tuneGrid").hidden = isLoading || !latestTune;
+      $("tuneError").hidden = true;
+      $("copyTuneBtn").disabled = isLoading || !latestTune;
+      $("refreshTuneBtn").disabled = isLoading;
+    }
+
+    function showTuneError(message) {
+      latestTune = null;
+      $("tuneLoading").hidden = true;
+      $("tuneGrid").hidden = true;
+      $("tipBox").hidden = true;
+      $("tuneError").hidden = false;
+      $("tuneError").textContent = message;
+      $("copyTuneBtn").disabled = true;
+      $("refreshTuneBtn").disabled = false;
+      $("matchBadge").textContent = "Setup unavailable";
+      $("matchBadge").className = "match-pill";
+    }
+
+    function renderTune(data) {
+      if (!data || !data.sliders) {
+        throw new Error("The tuning API returned an unexpected response.");
+      }
+
+      latestTune = data;
+      $("proCarName").textContent = data.carName || "Selected vehicle";
+      $("matchBadge").textContent = data.isExplicitMatch
+        ? "Vehicle-specific preset"
+        : "Calculated baseline";
+      $("matchBadge").className = data.isExplicitMatch
+        ? "match-pill explicit"
+        : "match-pill";
+
+      Object.entries(tuneFields).forEach(([key, elementId]) => {
+        $(elementId).textContent = data.sliders[key] ?? "—";
+      });
+
+      const meta = $("resultMeta");
+      meta.replaceChildren();
+
+      [data.drivetrain, data.engineLayout, data.category].filter(Boolean).forEach((value) => {
+        const chip = document.createElement("span");
+        chip.className = "meta-chip";
+        chip.textContent = value;
+        meta.appendChild(chip);
+      });
+
+      const assists = data.assists || {};
+      $("astTC").textContent = assists.tractionControl || "—";
+      $("astABS").textContent = assists.abs || "—";
+      $("astESP").textContent = assists.esp || "—";
+      $("astCounter").textContent = assists.countersteerAssist || "—";
+      $("astGear").textContent = assists.transmission || "—";
+
+      $("proTips").textContent = data.metaTips || "No additional setup notes.";
+      $("proDisclaimer").textContent = data.disclaimer || "";
+      $("tipBox").hidden = false;
+
+      $("tuneLoading").hidden = true;
+      $("tuneError").hidden = true;
+      $("tuneGrid").hidden = false;
+      $("copyTuneBtn").disabled = false;
+      $("refreshTuneBtn").disabled = false;
     }
 
     async function fetchProSettings() {
       clearTimeout(debounceTimer);
       debounceTimer = setTimeout(async () => {
-        const car = document.getElementById('carName').value || 'Selected Vehicle';
-        const drivetrain = document.getElementById('drivetrain').value;
-        const engineLayout = document.getElementById('engineLayout').value;
-        const category = document.getElementById('category').value;
+        if (activeTuneController) activeTuneController.abort();
+        activeTuneController = new AbortController();
 
-        const url = `/api/pro-settings?car=${encodeURIComponent(car)}&drivetrain=${encodeURIComponent(drivetrain)}&engineLayout=${encodeURIComponent(engineLayout)}&category=${encodeURIComponent(category)}`;
-        const res = await fetch(url);
-        const json = await res.json();
-        const data = json.data;
+        const car = $("carName").value.trim() || "Selected Vehicle";
+        const drivetrain = $("drivetrain").value;
+        const engineLayout = $("engineLayout").value;
+        const category = $("category").value;
 
-        document.getElementById('proCarName').textContent = data.carName;
-        document.getElementById('matchBadge').textContent = data.isExplicitMatch ? '[EXACT META MATCH]' : '[DYNAMIC DYNAMICS TUNE]';
-        document.getElementById('matchBadge').style.color = data.isExplicitMatch ? 'var(--mf-yellow)' : 'var(--mf-cyan)';
+        const params = new URLSearchParams({ car, drivetrain, engineLayout, category });
+        setTuneLoading(true);
 
-        document.getElementById('barArbFront').textContent = data.sliders.arbFront;
-        document.getElementById('barArbRear').textContent = data.sliders.arbRear;
-        document.getElementById('barSpringFront').textContent = data.sliders.springFront;
-        document.getElementById('barSpringRear').textContent = data.sliders.springRear;
-        document.getElementById('barDamperFront').textContent = data.sliders.damperFront;
-        document.getElementById('barDamperRear').textContent = data.sliders.damperRear;
-        document.getElementById('barAero').textContent = data.sliders.aeroDownforce;
-        document.getElementById('barBrake').textContent = data.sliders.brakeBalance;
-        document.getElementById('barGears').textContent = data.sliders.gearRatio;
-        document.getElementById('barSteer').textContent = data.sliders.steeringSensitivity;
+        try {
+          const response = await fetch(`/api/pro-settings?${params.toString()}`, {
+            headers: { Accept: "application/json" },
+            signal: activeTuneController.signal
+          });
 
-        if (data.assists) {
-          document.getElementById('astTC').textContent = data.assists.tractionControl;
-          document.getElementById('astABS').textContent = data.assists.abs;
-          document.getElementById('astESP').textContent = data.assists.esp;
-          document.getElementById('astGear').textContent = data.assists.transmission;
+          const json = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(json.error || `Tuning request failed (${response.status}).`);
+          }
+
+          renderTune(json.data || json);
+          setServiceStatus(true);
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          showTuneError(error.message || "Unable to load tuning recommendations.");
+          setServiceStatus(false);
         }
+      }, 220);
+    }
 
-        document.getElementById('proTips').textContent = `Physics Note: ${data.metaTips}`;
-      }, 150);
+    function renderMetaDirectory() {
+      const container = $("metaContainer");
+      const search = $("metaSearch").value.trim().toLowerCase();
+      const selectedClass = $("classFilter").value;
+
+      container.replaceChildren();
+      let visibleCount = 0;
+
+      Object.entries(metaDatabase).forEach(([className, cars]) => {
+        if (selectedClass && className !== selectedClass) return;
+
+        const filteredCars = (Array.isArray(cars) ? cars : []).filter((car) => {
+          const searchable = `${car.name || ""} ${car.type || ""} ${car.description || ""}`.toLowerCase();
+          return searchable.includes(search);
+        });
+
+        if (!filteredCars.length) return;
+        visibleCount += filteredCars.length;
+
+        const section = document.createElement("section");
+        section.className = "class-section";
+
+        const heading = document.createElement("div");
+        heading.className = "class-heading";
+
+        const title = document.createElement("div");
+        title.className = "class-name";
+        title.textContent = className;
+
+        const count = document.createElement("div");
+        count.className = "class-count";
+        count.textContent = `${filteredCars.length} ${filteredCars.length === 1 ? "vehicle" : "vehicles"}`;
+
+        heading.append(title, count);
+        section.appendChild(heading);
+
+        filteredCars.forEach((car) => {
+          const card = document.createElement("article");
+          card.className = "car-card";
+
+          const top = document.createElement("div");
+          top.className = "car-card-top";
+
+          const name = document.createElement("div");
+          name.className = "car-name";
+          name.textContent = car.name || "Unnamed vehicle";
+
+          const type = document.createElement("div");
+          type.className = "car-type";
+          type.textContent = car.type || "Recommendation";
+
+          const description = document.createElement("p");
+          description.className = "car-description";
+          description.textContent = car.description || "";
+
+          top.append(name, type);
+          card.append(top, description);
+          section.appendChild(card);
+        });
+
+        container.appendChild(section);
+      });
+
+      $("vehicleCount").textContent = `${visibleCount} vehicles`;
+
+      if (!visibleCount) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No vehicles match your search. Try another name or class.";
+        container.appendChild(empty);
+      }
     }
 
     async function loadMetaDirectory() {
-      const res = await fetch('/api/grand-race-meta');
-      const metaDb = await res.json();
-      const container = document.getElementById('metaContainer');
-      container.innerHTML = '';
+      const container = $("metaContainer");
 
-      for (const [className, cars] of Object.entries(metaDb)) {
-        const section = document.createElement('div');
-        section.className = 'meta-class-section';
+      try {
+        const response = await fetch("/api/grand-race-meta", {
+          headers: { Accept: "application/json" }
+        });
+        const json = await response.json().catch(() => ({}));
 
-        let carListHtml = cars.map(c => `
-          <div class="car-meta-card">
-            <div class="car-meta-header">
-              <span>${c.name}</span>
-              <span class="car-meta-type">${c.type}</span>
-            </div>
-            <div class="car-meta-desc">${c.description}</div>
-          </div>
-        `).join('');
+        if (!response.ok) {
+          throw new Error(json.error || `Directory request failed (${response.status}).`);
+        }
 
-        section.innerHTML = `
-          <div class="meta-class-title">${className}</div>
-          ${carListHtml}
-        `;
-        container.appendChild(section);
+        // Supports both the original raw object and a wrapped { data: ... } response.
+        metaDatabase = json.data || json;
+
+        if (!metaDatabase || typeof metaDatabase !== "object" || Array.isArray(metaDatabase)) {
+          throw new Error("The vehicle directory returned an invalid response.");
+        }
+
+        const filter = $("classFilter");
+        Object.keys(metaDatabase).forEach((className) => {
+          const option = document.createElement("option");
+          option.value = className;
+          option.textContent = className;
+          filter.appendChild(option);
+        });
+
+        renderMetaDirectory();
+        setServiceStatus(true);
+      } catch (error) {
+        container.replaceChildren();
+        const message = document.createElement("div");
+        message.className = "error-state";
+        message.textContent = error.message || "Unable to load the Grand Race directory.";
+        container.appendChild(message);
+        setServiceStatus(false);
       }
+    }
+
+    async function copyTune() {
+      if (!latestTune || !latestTune.sliders) return;
+
+      const data = latestTune;
+      const lines = [
+        `MOTORFEST BUILD LAB — ${data.carName}`,
+        `Category: ${data.category}`,
+        `Drivetrain: ${data.drivetrain}`,
+        `Engine layout: ${data.engineLayout}`,
+        "",
+        ...Object.entries(data.sliders).map(([key, value]) => {
+          const label = key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+          return `${label}: ${value}`;
+        }),
+        "",
+        `Notes: ${data.metaTips || "No additional notes."}`,
+        data.disclaimer || ""
+      ];
+
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        $("copyTuneBtn").textContent = "Copied!";
+        setTimeout(() => { $("copyTuneBtn").textContent = "Copy setup"; }, 1600);
+      } catch (_error) {
+        $("copyTuneBtn").textContent = "Copy unavailable";
+        setTimeout(() => { $("copyTuneBtn").textContent = "Copy setup"; }, 1800);
+      }
+    }
+
+    $("carName").addEventListener("input", fetchProSettings);
+    $("drivetrain").addEventListener("change", fetchProSettings);
+    $("engineLayout").addEventListener("change", fetchProSettings);
+    $("category").addEventListener("change", fetchProSettings);
+    $("refreshTuneBtn").addEventListener("click", fetchProSettings);
+    $("copyTuneBtn").addEventListener("click", copyTune);
+    $("metaSearch").addEventListener("input", renderMetaDirectory);
+    $("classFilter").addEventListener("change", renderMetaDirectory);
+
+    async function init() {
+      await Promise.allSettled([fetchProSettings(), loadMetaDirectory()]);
     }
 
     init();
