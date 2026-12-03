@@ -1,209 +1,607 @@
-const express = require('express');
-const path = require('path');
+
+const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+// ==========================================
+// 1. SERVER CONFIGURATION
+// ==========================================
 
-// Grand Race Meta Vehicles Directory & Class Recommendations
+app.disable("x-powered-by");
+
+app.use(express.json({ limit: "100kb" }));
+app.use(express.urlencoded({ extended: true }));
+
+app.use(express.static(path.join(__dirname, "public")));
+
+// ==========================================
+// 2. GRAND RACE META VEHICLE DATABASE
+// ==========================================
+
 const GRAND_RACE_META_DB = {
   "Hypercar": [
-    { name: "Pagani Imola", type: "Technical / Cornering Meta", description: "Unmatched grip and downforce through sharp chicanes; dominates technical Grand Race layouts." },
-    { name: "Bugatti Chiron SS 300+", type: "Top Speed King", description: "Essential for long highway and straight-line slipstream corridors (440+ km/h V-Max)." },
-    { name: "Gordon Murray Automotive T.50", type: "High-RPM Slipstream", description: "Incredible power-to-weight ratio with a high-revving V12 engine that thrives in drafting packs." },
-    { name: "Koenigsegg Agera R", type: "All-Rounder", description: "Solid balance of raw top-end speed and predictable chassis stability." }
+    {
+      name: "Pagani Imola",
+      type: "Technical / Cornering Meta",
+      description: "Strong grip and downforce through sharp chicanes and technical sections."
+    },
+    {
+      name: "Bugatti Chiron SS 300+",
+      type: "Top Speed King",
+      description: "Top-speed-focused option for long straights and slipstream sections."
+    },
+    {
+      name: "Gordon Murray Automotive T.50",
+      type: "High-RPM / Slipstream",
+      description: "Lightweight, high-revving platform suited to drafting and fast-flowing routes."
+    },
+    {
+      name: "Koenigsegg Agera R",
+      type: "All-Rounder",
+      description: "Balanced combination of high speed and predictable handling."
+    }
   ],
+
   "Street Tier 2": [
-    { name: "Ferrari F40 / F50", type: "Handling & Gutter Meta", description: "Top-tier rotation and gutter-riding capabilities through tight turns without losing momentum." },
-    { name: "Lamborghini Huracán LP610-4", type: "AWD Traction / Sprint", description: "Stupidly fast off-the-line launch and rock-solid wet weather stability." },
-    { name: "Nissan Skyline GT-R (R34)", type: "Technical Cornering", description: "AWD traction makes it almost impossible to lose traction on technical street circuits." }
+    {
+      name: "Ferrari F40 / F50",
+      type: "Handling / Technical",
+      description: "Responsive rotation and strong cornering potential on tighter routes."
+    },
+    {
+      name: "Lamborghini Huracán LP610-4",
+      type: "AWD Traction / Sprint",
+      description: "Strong launch traction and confidence in changing conditions."
+    },
+    {
+      name: "Nissan Skyline GT-R (R34)",
+      type: "Technical Cornering",
+      description: "AWD traction makes it a strong candidate for technical street circuits."
+    }
   ],
+
   "Street Tier 1": [
-    { name: "Porsche 911 Carrera RS 2.7", type: "Overall Class Meta", description: "Exceptional power-to-weight balance and high cornering speeds." },
-    { name: "Volkswagen Golf GTI 1800", type: "Agility & Acceleration", description: "Nimble hatchback chassis ideal for dodging chaos and navigating hairpins." },
-    { name: "Mazda MX-5 Miata NA / RX-7", type: "Handling / Technical", description: "High corner-entry speed with ultra-responsive steering response." }
+    {
+      name: "Porsche 911 Carrera RS 2.7",
+      type: "Overall Class Recommendation",
+      description: "Lightweight, balanced platform with strong cornering potential."
+    },
+    {
+      name: "Volkswagen Golf GTI 1800",
+      type: "Agility / Acceleration",
+      description: "Nimble hatchback suited to tight routes and quick direction changes."
+    },
+    {
+      name: "Mazda MX-5 Miata NA / RX-7",
+      type: "Handling / Technical",
+      description: "Responsive steering and corner-entry potential."
+    }
   ],
+
   "Racing": [
-    { name: "Gordon Murray T.50s", type: "Top Speed & Acceleration", description: "Extreme V12 track variant that pulls away on every straightaway." },
-    { name: "Saleen S7R / Ferrari 458 GT2", type: "Cornering Precision", description: "Smooth aerodynamic downforce platform for high-speed sweepers." },
-    { name: "Lamborghini Gallardo Super Trofeo", type: "AWD Track Grip", description: "Consistent, error-forgiving handling during crowded Grand Race starts." }
+    {
+      name: "Gordon Murray T.50s",
+      type: "Speed / Acceleration",
+      description: "High-performance track-focused option for fast circuits."
+    },
+    {
+      name: "Saleen S7R / Ferrari 458 GT2",
+      type: "Cornering Precision",
+      description: "Aerodynamic track platforms suited to fast sweepers."
+    },
+    {
+      name: "Lamborghini Gallardo Super Trofeo",
+      type: "AWD Track Grip",
+      description: "Stable-feeling option for crowded starts and consistent laps."
+    }
   ],
+
   "Alpha GP": [
-    { name: "Red Bull RB14 / RB18", type: "Maximum Downforce Meta", description: "Peak cornering G-forces and instant directional changes." },
-    { name: "Creators SM71 / IVT Alpha Mark II", type: "All-Rounder", description: "Stable high-speed platform with high predictability on fast sweepers." }
+    {
+      name: "Red Bull RB14 / RB18",
+      type: "Maximum Downforce",
+      description: "High-downforce platforms designed for rapid direction changes."
+    },
+    {
+      name: "Creators SM71 / IVT Alpha Mark II",
+      type: "All-Rounder",
+      description: "Stable platforms suited to fast, flowing sections."
+    }
   ],
+
   "Drift": [
-    { name: "Hoonigan Ford Mustang Hoonicorn", type: "High-Score / Feat Meta", description: "Massive horsepower output for holding long, high-angle slides." },
-    { name: "Koenigsegg Agera R Drift Edition", type: "Extreme Speed Drift", description: "High-speed drift capability for long, sweeping Summit zones." }
+    {
+      name: "Hoonigan Ford Mustang Hoonicorn",
+      type: "High-Score / Drift",
+      description: "High power for maintaining long, high-angle slides."
+    },
+    {
+      name: "Koenigsegg Agera R Drift Edition",
+      type: "High-Speed Drift",
+      description: "Speed-oriented drift option for long, sweeping zones."
+    }
   ],
+
   "Rally / Rally Raid": [
-    { name: "Porsche 959 RAID", type: "Rough Terrain Stability", description: "Absorbs jumps and heavy off-road bumps without bouncing off-track." },
-    { name: "Citroën C3 Racing / Peugeot 205", type: "Acceleration & Dirt Grip", description: "High dirt traction off corner exits on dirt/gravel surfaces." }
+    {
+      name: "Porsche 959 RAID",
+      type: "Rough Terrain Stability",
+      description: "Stable off-road platform for rough terrain and jumps."
+    },
+    {
+      name: "Citroën C3 Racing / Peugeot 205",
+      type: "Acceleration / Dirt Grip",
+      description: "Options focused on traction and acceleration on dirt and gravel."
+    }
   ]
 };
 
-// Seed Database for Explicit Meta Presets
+// ==========================================
+// 3. VEHICLE-SPECIFIC TUNING PRESETS
+// ==========================================
+
 const INDEPENDENT_CAR_DB = {
+
   "gordon murray automotive t.50": {
     drivetrain: "RWD",
     engineLayout: "Mid-Engine",
+
     sliders: {
-      arbFront: "+10%", arbRear: "-10%",
-      springFront: "+15%", springRear: "0%",
-      damperFront: "+10%", damperRear: "-5%",
+      arbFront: "+10%",
+      arbRear: "-10%",
+      springFront: "+15%",
+      springRear: "0%",
+      damperFront: "+10%",
+      damperRear: "-5%",
       aeroDownforce: "-15% (-3 notches)",
       brakeBalance: "48% Front / 52% Rear",
       gearRatio: "+10% (Speed)",
       steeringSensitivity: "+3 notches"
     },
-    metaTips: "Mid-engine V12 layout requires Front ARB at +10% and Rear at -10% to prevent snapshot oversteer under trail braking. Hold gears manually near redline."
+
+    metaTips: "Mid-engine V12 preset. Designed to balance front and rear response. Test carefully under trail braking."
   },
+
   "porsche 911 gt3 rs": {
     drivetrain: "RWD",
     engineLayout: "Rear-Engine",
+
     sliders: {
-      arbFront: "-15%", arbRear: "+25%",
-      springFront: "-10%", springRear: "+20%",
-      damperFront: "-5%", damperRear: "+15%",
+      arbFront: "-15%",
+      arbRear: "+25%",
+      springFront: "-10%",
+      springRear: "+20%",
+      damperFront: "-5%",
+      damperRear: "+15%",
       aeroDownforce: "+20% (+4 notches)",
       brakeBalance: "45% Front / 55% Rear",
       gearRatio: "+5% (Speed)",
       steeringSensitivity: "+4 notches"
     },
-    metaTips: "Rear-engine weight pendulum causes off-throttle understeer. Offsetting Rear ARB to +25% forces the rear end to rotate cleanly into apexes."
+
+    metaTips: "Rear-engine preset intended to encourage rotation. Reduce aggressive adjustments if the rear becomes unstable."
   },
+
   "nissan skyline gt-r (r34)": {
     drivetrain: "AWD",
     engineLayout: "Front-Engine",
+
     sliders: {
-      arbFront: "-20%", arbRear: "+30%",
-      springFront: "-10%", springRear: "+15%",
-      damperFront: "-10%", damperRear: "+10%",
+      arbFront: "-20%",
+      arbRear: "+30%",
+      springFront: "-10%",
+      springRear: "+15%",
+      damperFront: "-10%",
+      damperRear: "+10%",
       aeroDownforce: "0% (0 notches)",
       brakeBalance: "46% Front / 54% Rear",
       gearRatio: "-5% (Acceleration)",
       steeringSensitivity: "+3 notches"
     },
-    metaTips: "Front-heavy AWD system natively understeers. Softening Front ARB to -20% and hardening Rear ARB to +30% unlocks sharp corner-entry rotation."
+
+    metaTips: "Front-engine AWD preset intended to reduce understeer and improve corner-entry rotation."
   }
 };
 
-// Dynamic Vehicle Physics Algorithm
-function computeIndependentProSettings(carNameInput, drivetrain, engineLayout, category) {
-  const carKey = carNameInput.toLowerCase().trim();
+// ==========================================
+// 4. VALIDATION & NORMALIZATION
+// ==========================================
 
-  // Recommended Assists
-  const assists = {
-    tractionControl: "OFF (Crucial for launch & corner exit speed)",
-    abs: "ON",
-    esp: "OFF",
-    countersteerAssist: "OFF (Direct control)",
-    transmission: "Manual (Required for powerband management)"
-  };
+const VALID_DRIVETRAINS = ["FWD", "RWD", "AWD"];
 
-  const matchedKey = Object.keys(INDEPENDENT_CAR_DB).find(k => carKey.includes(k) || k.includes(carKey));
-  if (matchedKey && carKey.length > 3) {
+const VALID_ENGINE_LAYOUTS = [
+  "Front-Engine",
+  "Mid-Engine",
+  "Rear-Engine"
+];
+
+const VALID_CATEGORIES = Object.keys(GRAND_RACE_META_DB);
+
+const DEFAULT_ASSISTS = {
+  tractionControl: "OFF",
+  abs: "ON",
+  esp: "OFF",
+  countersteerAssist: "OFF",
+  transmission: "Manual"
+};
+
+function normalizeName(value) {
+  return String(value || "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function formatPercent(value) {
+  return `${value > 0 ? "+" : ""}${value}%`;
+}
+
+function validateEnum(value, allowed, field) {
+  if (!allowed.includes(value)) {
+    const error = new Error(
+      `Invalid ${field}. Allowed values: ${allowed.join(", ")}`
+    );
+
+    error.status = 400;
+    throw error;
+  }
+
+  return value;
+}
+
+// ==========================================
+// 5. VEHICLE PRESET MATCHING
+// ==========================================
+
+function findVehiclePreset(carName) {
+  const normalizedInput = normalizeName(carName);
+
+  if (normalizedInput.length < 5) {
+    return null;
+  }
+
+  // Exact match first.
+
+  if (INDEPENDENT_CAR_DB[normalizedInput]) {
+    return INDEPENDENT_CAR_DB[normalizedInput];
+  }
+
+  // Safer partial matching.
+
+  const matches = Object.entries(INDEPENDENT_CAR_DB)
+    .filter(([key]) => {
+      const normalizedKey = normalizeName(key);
+
+      return (
+        normalizedInput.length >= 8 &&
+        (
+          normalizedKey.includes(normalizedInput) ||
+          normalizedInput.includes(normalizedKey)
+        )
+      );
+    })
+    .sort((a, b) => b[0].length - a[0].length);
+
+  return matches.length ? matches[0][1] : null;
+}
+
+// ==========================================
+// 6. MAIN PRO SETTINGS CALCULATOR
+// ==========================================
+
+function computeIndependentProSettings(
+  carName,
+  drivetrain,
+  engineLayout,
+  category
+) {
+
+  const matchedPreset = findVehiclePreset(carName);
+
+  // VEHICLE-SPECIFIC PRESET
+
+  if (matchedPreset) {
     return {
-      carName: carNameInput,
-      drivetrain,
-      engineLayout,
+      carName,
+
+      // Use the actual preset specifications.
+      drivetrain: matchedPreset.drivetrain,
+      engineLayout: matchedPreset.engineLayout,
+
       category,
-      sliders: INDEPENDENT_CAR_DB[matchedKey].sliders,
-      assists,
-      metaTips: INDEPENDENT_CAR_DB[matchedKey].metaTips,
-      isExplicitMatch: true
+
+      sliders: { ...matchedPreset.sliders },
+
+      assists: { ...DEFAULT_ASSISTS },
+
+      metaTips: matchedPreset.metaTips,
+
+      isExplicitMatch: true,
+      presetType: "vehicle-specific",
+
+      disclaimer:
+        "Vehicle-specific starting preset. In-game handling, installed parts and vehicle configuration may affect results."
     };
   }
 
-  let arbF = 0, arbR = 0;
-  let springF = 0, springR = 0;
-  let damperF = 0, damperR = 0;
+  // GENERAL CALCULATION
+
+  let arbF = 0;
+  let arbR = 0;
+
+  let springF = 0;
+  let springR = 0;
+
+  let damperF = 0;
+  let damperR = 0;
+
   let brakeBias = 50;
+
   let aero = "0% (0 notches)";
   let gears = "0%";
   let steer = "+3 notches";
 
+  // DRIVETRAIN
+
   if (drivetrain === "FWD") {
-    arbF = -25; arbR = +35;
-    springF = -15; springR = +25;
+    arbF = -25;
+    arbR = 35;
+
+    springF = -15;
+    springR = 25;
+
     brakeBias = 44;
+
   } else if (drivetrain === "AWD") {
-    arbF = -15; arbR = +20;
-    springF = -5; springR = +10;
+    arbF = -15;
+    arbR = 20;
+
+    springF = -5;
+    springR = 10;
+
     brakeBias = 47;
-  } else { // RWD
-    arbF = +5; arbR = -5;
-    springF = +10; springR = 0;
+
+  } else {
+    arbF = 5;
+    arbR = -5;
+
+    springF = 10;
+    springR = 0;
+
     brakeBias = 49;
   }
 
+  // ENGINE LAYOUT
+
   if (engineLayout === "Rear-Engine") {
-    arbF -= 10; arbR += 15;
+    arbF -= 10;
+    arbR += 15;
+
     springR += 15;
+
     brakeBias -= 3;
+
   } else if (engineLayout === "Mid-Engine") {
-    arbF += 5; arbR -= 10;
+    arbF += 5;
+    arbR -= 10;
+
     springF += 10;
+
     gears = "+5% (Speed)";
-  } else { // Front-Engine
-    arbF -= 5; arbR += 10;
+
+  } else {
+    arbF -= 5;
+    arbR += 10;
+
     springF -= 5;
   }
 
-  const catLower = category.toLowerCase();
-  if (catLower.includes("hypercar")) {
+  // CATEGORY ADJUSTMENTS
+
+  const categoryLower = category.toLowerCase();
+
+  if (categoryLower.includes("hypercar")) {
+
     aero = "-15% (-3 notches)";
     gears = "+10% (Speed)";
-  } else if (catLower.includes("drift")) {
-    arbF = -35; arbR = +50;
-    springF = -20; springR = +40;
+
+  } else if (categoryLower.includes("drift")) {
+
+    arbF = -35;
+    arbR = 50;
+
+    springF = -20;
+    springR = 40;
+
     brakeBias = 42;
+
     aero = "-25% (-5 notches)";
     gears = "-15% (Acceleration)";
   }
 
-  const formatPct = (val) => (val >= 0 ? `+${val}%` : `${val}%`);
+  // FINAL RESPONSE
 
   return {
-    carName: carNameInput,
+    carName,
     drivetrain,
     engineLayout,
     category,
+
     sliders: {
-      arbFront: formatPct(arbF),
-      arbRear: formatPct(arbR),
-      springFront: formatPct(springF),
-      springRear: formatPct(springR),
-      damperFront: formatPct(damperF),
-      damperRear: formatPct(damperR),
+      arbFront: formatPercent(arbF),
+      arbRear: formatPercent(arbR),
+
+      springFront: formatPercent(springF),
+      springRear: formatPercent(springR),
+
+      damperFront: formatPercent(damperF),
+      damperRear: formatPercent(damperR),
+
       aeroDownforce: aero,
-      brakeBalance: `${brakeBias}% Front / ${100 - brakeBias}% Rear`,
+
+      brakeBalance:
+        `${brakeBias}% Front / ${100 - brakeBias}% Rear`,
+
       gearRatio: gears,
+
       steeringSensitivity: steer
     },
-    assists,
-    metaTips: `Custom calculated setup for a ${drivetrain} ${engineLayout} vehicle in the ${category} class. ARBs balanced specifically for weight distribution.`,
-    isExplicitMatch: false
+
+    assists: { ...DEFAULT_ASSISTS },
+
+    metaTips:
+      `General ${drivetrain} ${engineLayout} ${category} starting setup. Values are heuristic recommendations based on the selected configuration.`,
+
+    isExplicitMatch: false,
+    presetType: "calculated-baseline",
+
+    disclaimer:
+      "This is a calculated starting setup, not a verified optimal tune for this specific vehicle. Adjust in-game based on handling and route."
   };
 }
 
-// API Endpoints
-app.get('/api/pro-settings', (req, res) => {
-  const carName = req.query.car || 'Gordon Murray Automotive T.50';
-  const drivetrain = req.query.drivetrain || 'RWD';
-  const engineLayout = req.query.engineLayout || 'Mid-Engine';
-  const category = req.query.category || 'Hypercar';
+// ==========================================
+// 7. API: SERVER HEALTH
+// ==========================================
 
-  const result = computeIndependentProSettings(carName, drivetrain, engineLayout, category);
-  res.json({ data: result });
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    status: "online",
+    service: "Motorfest Build Lab",
+    timestamp: new Date().toISOString()
+  });
 });
 
-app.get('/api/grand-race-meta', (req, res) => {
-  res.json(GRAND_RACE_META_DB);
+// ==========================================
+// 8. API: GRAND RACE META DATABASE
+// ==========================================
+
+app.get("/api/grand-race-meta", (req, res) => {
+
+  // Preserve the original response structure
+  // for frontend compatibility.
+
+  res.status(200).json(GRAND_RACE_META_DB);
 });
+
+// ==========================================
+// 9. API: PRO SETTINGS CALCULATOR
+// ==========================================
+
+app.get("/api/pro-settings", (req, res, next) => {
+
+  try {
+
+    const carName =
+      typeof req.query.car === "string"
+        ? req.query.car.trim()
+        : "Gordon Murray Automotive T.50";
+
+    const drivetrain =
+      req.query.drivetrain || "RWD";
+
+    const engineLayout =
+      req.query.engineLayout || "Mid-Engine";
+
+    const category =
+      req.query.category || "Hypercar";
+
+    if (!carName || carName.length > 100) {
+      const error = new Error(
+        "Car name must contain between 1 and 100 characters."
+      );
+
+      error.status = 400;
+      throw error;
+    }
+
+    validateEnum(
+      drivetrain,
+      VALID_DRIVETRAINS,
+      "drivetrain"
+    );
+
+    validateEnum(
+      engineLayout,
+      VALID_ENGINE_LAYOUTS,
+      "engineLayout"
+    );
+
+    validateEnum(
+      category,
+      VALID_CATEGORIES,
+      "category"
+    );
+
+    const result = computeIndependentProSettings(
+      carName,
+      drivetrain,
+      engineLayout,
+      category
+    );
+
+    res.status(200).json({
+      success: true,
+      data: result
+    });
+
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ==========================================
+// 10. API: UNKNOWN ENDPOINTS
+// ==========================================
+
+app.use("/api", (req, res) => {
+
+  res.status(404).json({
+    success: false,
+    error: "API endpoint not found",
+    path: req.originalUrl
+  });
+
+});
+
+// ==========================================
+// 11. GLOBAL ERROR HANDLING
+// ==========================================
+
+app.use((err, req, res, next) => {
+
+  console.error("Server Error:", err.message);
+
+  const status = err.status || 500;
+
+  res.status(status).json({
+    success: false,
+    error:
+      status === 500
+        ? "Internal server error"
+        : err.message
+  });
+
+});
+
+// ==========================================
+// 12. START SERVER
+// ==========================================
 
 app.listen(PORT, () => {
-  console.log(`Motorfest Build Lab running on http://localhost:${PORT}`);
+
+  console.log("----------------------------------");
+  console.log(" MOTORFEST BUILD LAB");
+  console.log("----------------------------------");
+  console.log(` Server running on port ${PORT}`);
+  console.log(" API Status: /api/health");
+  console.log(" Meta Database: /api/grand-race-meta");
+  console.log(" Pro Settings: /api/pro-settings");
+  console.log("----------------------------------");
+
 });
