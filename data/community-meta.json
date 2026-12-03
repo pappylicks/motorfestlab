@@ -1,0 +1,174 @@
+{
+  "season": "Season 11 community snapshot",
+  "lastUpdated": "2026-12-03T00:00:00.000Z",
+  "updatePolicy": "Daily community source monitoring; live recommendations remain curated until evidence is reviewed.",
+  "sources": [
+    {
+      "name": "Game Scout Season 11 comparison",
+      "url": "https://game-scout.app/articles/game-tips/the-crew-motorfest/best-cars",
+      "checkedAs": "Community-list comparison"
+    },
+    {
+      "name": "Steam Community Season 11 guide",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3720150033",
+      "checkedAs": "Player-maintained meta guide"
+    },
+    {
+      "name": "OGHub meta settings database",
+      "url": "https://www.oghub.fr/en/game/the-crew/motorfest/pro-settings/metas",
+      "checkedAs": "Community settings database"
+    },
+    {
+      "name": "The Crew subreddit recent Grand Race discussions",
+      "url": "https://www.reddit.com/r/The_Crew/search.rss?q=grand%20race%20meta&restrict_sr=1&sort=new&t=month",
+      "checkedAs": "Community discussion feed"
+    }
+  ],
+  "categories": {
+    "Hypercar": [
+      {
+        "name": "Pagani Imola",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Grand Race pick in recent community comparisons."
+      },
+      {
+        "name": "Hennessey Venom F5",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Hypercar pick in recent community comparisons."
+      },
+      {
+        "name": "Delage D12",
+        "type": "Meta hunter",
+        "description": "Strong alternative; suitability can depend on route and driving style."
+      }
+    ],
+    "Racing": [
+      {
+        "name": "Chevrolet Camaro SS",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Racing pick in recent community comparisons."
+      },
+      {
+        "name": "Gordon Murray Automotive T.50S",
+        "type": "Meta / Top tier",
+        "description": "Community lists differ on its exact tier; retain as a strong alternative pending more evidence."
+      },
+      {
+        "name": "Ferrari F40 LM",
+        "type": "Meta hunter",
+        "description": "Competitive alternative in recent community lists."
+      }
+    ],
+    "Street Tier 2": [
+      {
+        "name": "Alpine A110 R Ultime",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Street Tier 2 pick."
+      },
+      {
+        "name": "Ferrari F50",
+        "type": "Meta hunter",
+        "description": "Strong alternative in recent community comparisons."
+      },
+      {
+        "name": "Ringbrothers Chevrolet Loadmaster ENYO",
+        "type": "Meta hunter",
+        "description": "Strong alternative; one recent comparison did not list it."
+      }
+    ],
+    "Street Tier 1": [
+      {
+        "name": "Fiat 500 F",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Street Tier 1 pick."
+      },
+      {
+        "name": "BMW 507",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Street Tier 1 pick."
+      },
+      {
+        "name": "Ferrari 250 GTO",
+        "type": "Meta hunter",
+        "description": "Strong alternative in recent community comparisons."
+      },
+      {
+        "name": "Mazda MX-5 Miata NA",
+        "type": "Meta",
+        "description": "Included among the leading picks in recent community comparisons."
+      }
+    ],
+    "Rally Raid": [
+      {
+        "name": "BMW Z4 sDrive35is",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Rally Raid pick."
+      },
+      {
+        "name": "Porsche 959 Raid",
+        "type": "Meta / situational",
+        "description": "Alternative; some community sources rate it as more route-dependent."
+      },
+      {
+        "name": "Suzuki Jimny Winch Edition",
+        "type": "Meta",
+        "description": "Repeatedly identified as a competitive Rally Raid choice."
+      }
+    ],
+    "Rally": [
+      {
+        "name": "Ivory Tower Ogmios Rally Spec",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Season 11 Rally pick."
+      },
+      {
+        "name": "Lamborghini Huracan Sterrato",
+        "type": "Meta",
+        "description": "Competitive alternative in recent community comparisons."
+      },
+      {
+        "name": "Mini Cooper S Countryman ALL4",
+        "type": "Meta hunter",
+        "description": "Competitive alternative; tier labels differ between community lists."
+      }
+    ],
+    "Alpha GP": [
+      {
+        "name": "Red Bull RB14",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Alpha GP choice; RB18 and RB20 are also reported as competitive."
+      },
+      {
+        "name": "Red Bull RB18",
+        "type": "Meta",
+        "description": "Community lists group this with the leading Red Bull Alpha GP choices."
+      },
+      {
+        "name": "Red Bull RB20",
+        "type": "Meta",
+        "description": "Community lists group this with the leading Red Bull Alpha GP choices."
+      }
+    ],
+    "Drift": [
+      {
+        "name": "Ford Mustang Hoonicorn",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Drift choice."
+      }
+    ],
+    "Motocross": [
+      {
+        "name": "Yamaha YZ450F",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Motocross choice."
+      }
+    ],
+    "Monster Truck": [
+      {
+        "name": "Chevrolet Silverado 1500",
+        "type": "Meta",
+        "description": "Repeatedly identified as a leading Monster Truck choice."
+      }
+    ]
+  }
+}
