@@ -13,6 +13,7 @@ app.disable("x-powered-by");
 
 app.use(express.json({ limit: "100kb" }));
 app.use(express.urlencoded({ extended: true }));
+app.use(require("./community-meta"));
 
 app.use(express.static(path.join(__dirname, "public")));
 
