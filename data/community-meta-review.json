@@ -4,7 +4,7 @@
     "gamescout-season-meta": {
       "name": "Game Scout Season 11 community comparison",
       "url": "https://game-scout.app/articles/game-tips/the-crew-motorfest/best-cars",
-      "lastCheckedAt": "2026-12-08T18:20:38.343Z",
+      "lastCheckedAt": "2026-12-09T20:54:03.394Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 429"
     },
@@ -12,7 +12,7 @@
       "name": "Steam Community player meta guide",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3720150033",
       "hash": "d2fb6fdfd4183fbe6f28bf752b84952452257dd0397836e412cee1f60eeee704",
-      "lastCheckedAt": "2026-12-08T18:20:38.343Z",
+      "lastCheckedAt": "2026-12-09T20:54:03.394Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
@@ -22,7 +22,7 @@
       "name": "OGHub community meta settings database",
       "url": "https://www.oghub.fr/en/game/the-crew/motorfest/pro-settings/metas",
       "hash": "7614f874f1199cf89aef1f7312bb29bf81667cea545ed81555689784606c6492",
-      "lastCheckedAt": "2026-12-08T18:20:38.343Z",
+      "lastCheckedAt": "2026-12-09T20:54:03.394Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
@@ -31,7 +31,7 @@
     "reddit-grand-race": {
       "name": "The Crew subreddit Grand Race meta discussions",
       "url": "https://www.reddit.com/r/The_Crew/search.rss?q=grand%20race%20meta&restrict_sr=1&sort=new&t=month",
-      "lastCheckedAt": "2026-12-08T18:20:38.343Z",
+      "lastCheckedAt": "2026-12-09T20:54:03.394Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 404"
     }
@@ -129,14 +129,14 @@
     }
   ],
   "note": "Created by the daily source watcher; source changes are queued for human review.",
-  "lastAttemptAt": "2026-12-08T18:20:38.343Z",
-  "lastSuccessfulCheckAt": "2026-12-08T18:20:38.343Z",
+  "lastAttemptAt": "2026-12-09T20:54:03.394Z",
+  "lastSuccessfulCheckAt": "2026-12-09T20:54:03.394Z",
   "lastCheckStatus": "partial",
   "lastCheckSummary": {
     "status": "partial",
     "sourcesConfigured": 4,
     "sourcesFetched": 2,
     "sourcesFailed": 2,
-    "newOrChangedSources": 2
+    "newOrChangedSources": 0
   }
 }
