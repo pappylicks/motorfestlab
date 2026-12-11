@@ -4,25 +4,25 @@
     "gamescout-season-meta": {
       "name": "Game Scout Season 11 community comparison",
       "url": "https://game-scout.app/articles/game-tips/the-crew-motorfest/best-cars",
-      "lastCheckedAt": "2026-12-10T22:38:18.135Z",
+      "lastCheckedAt": "2026-12-11T23:26:52.295Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 429"
     },
     "steam-season-meta": {
       "name": "Steam Community player meta guide",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3720150033",
-      "hash": "d2fb6fdfd4183fbe6f28bf752b84952452257dd0397836e412cee1f60eeee704",
-      "lastCheckedAt": "2026-12-10T22:38:18.135Z",
+      "hash": "38b37d840af4fa8e2b2afd4bd381d06400ee2ff1a7c5d9b61f7b4e3770982153",
+      "lastCheckedAt": "2026-12-11T23:26:52.295Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
-      "lastChangedAt": "2026-12-08T18:20:38.343Z"
+      "lastChangedAt": "2026-12-11T23:26:52.295Z"
     },
     "oghub-meta-database": {
       "name": "OGHub community meta settings database",
       "url": "https://www.oghub.fr/en/game/the-crew/motorfest/pro-settings/metas",
       "hash": "7614f874f1199cf89aef1f7312bb29bf81667cea545ed81555689784606c6492",
-      "lastCheckedAt": "2026-12-10T22:38:18.135Z",
+      "lastCheckedAt": "2026-12-11T23:26:52.295Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
@@ -31,7 +31,7 @@
     "reddit-grand-race": {
       "name": "The Crew subreddit Grand Race meta discussions",
       "url": "https://www.reddit.com/r/The_Crew/search.rss?q=grand%20race%20meta&restrict_sr=1&sort=new&t=month",
-      "lastCheckedAt": "2026-12-10T22:38:18.135Z",
+      "lastCheckedAt": "2026-12-11T23:26:52.295Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 404"
     }
@@ -126,17 +126,27 @@
       "detectedAt": "2026-12-08T18:20:38.343Z",
       "reason": "Source content changed. This may indicate new cars, balance changes, a revised ranking or unrelated page edits.",
       "excerpt": "Metas | OGHub Sign In News Games Community Squads Maps Creators Partners Sign In The Crew Motorfest Pro Settings Metas Meta Settings Database Find optimal configurations for The Crew Motorfest Total Metas 0 Total Settings 0 Vehicles 0 Filters Gamemodes Select gamemodes Vehicles Search vehicle... Category Select category Searching... OGHub The best of The Crew, Test Drive Unlimited, ATS and ETS2. OGHub Welcome tour News Games Maps Creators Partners About Developers OGHub projects Giveaways Bots Creator program Legal Legal Notice Terms Privacy Cookies © 2018- 2026 OGHub v 4.9.8 · Emails you control, a weekly digest and more accurate maps"
+    },
+    {
+      "id": "steam-season-meta-1797031613742",
+      "sourceId": "steam-season-meta",
+      "sourceName": "Steam Community player meta guide",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3720150033",
+      "status": "needs-review",
+      "detectedAt": "2026-12-11T23:26:52.295Z",
+      "reason": "Source content changed. This may indicate new cars, balance changes, a revised ranking or unrelated page edits.",
+      "excerpt": "Steam Community :: Guide :: Basics of 'grand race' ranking races in The Crew Motorfest + Meta vehicles list with pro settings Sign in Store Home Discovery Queue Wishlist Points Shop News Charts Community Home Discussions Workshop Market Broadcasts About Support Change language Get the Steam Mobile App View desktop website © Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Privacy Policy | Legal | Accessibility | Steam Subscriber Agreement | Refunds | Cookies STORE Home Discovery Queue Wishlist Points Shop News Charts COMMUNITY Home Discussions Workshop Market Broadcasts About SUPPORT Install Steam sign in | language 简体中文 (Simplified Chinese) 繁體中文 (Traditional Chinese) 日本語 (Japanese) 한국어 (Korean) ไทย (Thai) Bahasa Indonesia (Indonesian) Bahasa Melayu (Malay) BETA Български (Bulgarian) Čeština (Czech) Dansk (Danish) Deutsch (German) Español - España (Spanish - Spain) Español - Latinoamérica (Spanish - Latin America) Ελληνικά (Greek) Français (French) Italiano (Italian) Magyar (Hungarian) Nederlands (Dutch) Norsk (Norwegian) Polski (Polish) Português (Portuguese - Portugal) Português - Brasil (Portuguese - Brazil) Română (Romanian) Русский (Russian) Suomi (Finnish) Svenska (Swedish)"
     }
   ],
   "note": "Created by the daily source watcher; source changes are queued for human review.",
-  "lastAttemptAt": "2026-12-10T22:38:18.135Z",
-  "lastSuccessfulCheckAt": "2026-12-10T22:38:18.135Z",
+  "lastAttemptAt": "2026-12-11T23:26:52.295Z",
+  "lastSuccessfulCheckAt": "2026-12-11T23:26:52.295Z",
   "lastCheckStatus": "partial",
   "lastCheckSummary": {
     "status": "partial",
     "sourcesConfigured": 4,
     "sourcesFetched": 2,
     "sourcesFailed": 2,
-    "newOrChangedSources": 0
+    "newOrChangedSources": 1
   }
 }
