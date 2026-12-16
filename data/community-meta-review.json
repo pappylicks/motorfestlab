@@ -4,7 +4,7 @@
     "gamescout-season-meta": {
       "name": "Game Scout Season 11 community comparison",
       "url": "https://game-scout.app/articles/game-tips/the-crew-motorfest/best-cars",
-      "lastCheckedAt": "2026-12-15T01:36:28.457Z",
+      "lastCheckedAt": "2026-12-16T02:18:22.157Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 429"
     },
@@ -12,9 +12,9 @@
       "name": "Steam Community player meta guide",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3720150033",
       "hash": "d70b09042e88d885300422842ab787c4a5e62a44e7cc12c86a4a87c05df974bc",
-      "lastCheckedAt": "2026-12-15T01:36:28.457Z",
-      "lastFetchStatus": "success",
-      "lastError": null,
+      "lastCheckedAt": "2026-12-16T02:18:22.157Z",
+      "lastFetchStatus": "failed",
+      "lastError": "HTTP 429",
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
       "lastChangedAt": "2026-12-15T01:36:28.457Z"
     },
@@ -22,7 +22,7 @@
       "name": "OGHub community meta settings database",
       "url": "https://www.oghub.fr/en/game/the-crew/motorfest/pro-settings/metas",
       "hash": "9da8a33483c37797de56d3fc2fbc2b006dcd0c57449afae85a598e65e9c8ac54",
-      "lastCheckedAt": "2026-12-15T01:36:28.457Z",
+      "lastCheckedAt": "2026-12-16T02:18:22.157Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
@@ -31,7 +31,7 @@
     "reddit-grand-race": {
       "name": "The Crew subreddit Grand Race meta discussions",
       "url": "https://www.reddit.com/r/The_Crew/search.rss?q=grand%20race%20meta&restrict_sr=1&sort=new&t=month",
-      "lastCheckedAt": "2026-12-15T01:36:28.457Z",
+      "lastCheckedAt": "2026-12-16T02:18:22.157Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 404"
     }
@@ -179,14 +179,14 @@
     }
   ],
   "note": "Created by the daily source watcher; source changes are queued for human review.",
-  "lastAttemptAt": "2026-12-15T01:36:28.457Z",
-  "lastSuccessfulCheckAt": "2026-12-15T01:36:28.457Z",
+  "lastAttemptAt": "2026-12-16T02:18:22.157Z",
+  "lastSuccessfulCheckAt": "2026-12-16T02:18:22.157Z",
   "lastCheckStatus": "partial",
   "lastCheckSummary": {
     "status": "partial",
     "sourcesConfigured": 4,
-    "sourcesFetched": 2,
-    "sourcesFailed": 2,
-    "newOrChangedSources": 2
+    "sourcesFetched": 1,
+    "sourcesFailed": 3,
+    "newOrChangedSources": 0
   }
 }
