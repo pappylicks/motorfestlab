@@ -4,7 +4,7 @@
     "gamescout-season-meta": {
       "name": "Game Scout Season 11 community comparison",
       "url": "https://game-scout.app/articles/game-tips/the-crew-motorfest/best-cars",
-      "lastCheckedAt": "2026-12-21T15:13:44.802Z",
+      "lastCheckedAt": "2026-12-22T13:57:54.690Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 429"
     },
@@ -12,7 +12,7 @@
       "name": "Steam Community player meta guide",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3720150033",
       "hash": "5ff0acf616837242e785ba7eced2c4a754eaa2c9cc66b49b781e7b72822e7a97",
-      "lastCheckedAt": "2026-12-21T15:13:44.802Z",
+      "lastCheckedAt": "2026-12-22T13:57:54.690Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
@@ -21,17 +21,17 @@
     "oghub-meta-database": {
       "name": "OGHub community meta settings database",
       "url": "https://www.oghub.fr/en/game/the-crew/motorfest/pro-settings/metas",
-      "hash": "52eadd55df766c56d01ac5e24565b583a9d8465de6d31117d607bbd0d5976296",
-      "lastCheckedAt": "2026-12-21T15:13:44.802Z",
+      "hash": "661fc99c96ba7fe9ffba85f8acfe105229e95de22babd21b3b24df8216e9cf7b",
+      "lastCheckedAt": "2026-12-22T13:57:54.690Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
-      "lastChangedAt": "2026-12-21T15:13:44.802Z"
+      "lastChangedAt": "2026-12-22T13:57:54.690Z"
     },
     "reddit-grand-race": {
       "name": "The Crew subreddit Grand Race meta discussions",
       "url": "https://www.reddit.com/r/The_Crew/search.rss?q=grand%20race%20meta&restrict_sr=1&sort=new&t=month",
-      "lastCheckedAt": "2026-12-21T15:13:44.802Z",
+      "lastCheckedAt": "2026-12-22T13:57:54.690Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 404"
     }
@@ -216,17 +216,27 @@
       "detectedAt": "2026-12-21T15:13:44.802Z",
       "reason": "Source content changed. This may indicate new cars, balance changes, a revised ranking or unrelated page edits.",
       "excerpt": "Metas | OGHub Sign In News Games Community Maps OGBridge Mods Creators Partners Sign In The Crew Motorfest Pro Settings Metas Meta Settings Database Find optimal configurations for The Crew Motorfest Total Metas 0 Total Settings 0 Vehicles 0 Filters Gamemodes Select gamemodes Vehicles Search vehicle... Category Select category Searching... OGHub The best of The Crew, Test Drive Unlimited, ATS and ETS2. OGHub Welcome tour News Games Maps Creators Partners About Developers OGHub projects Giveaways Bots Creator program Legal Legal Notice Terms Privacy Cookies © 2018- 2026 OGHub v 4.10.1 · The mod marketplace is here"
+    },
+    {
+      "id": "oghub-meta-database-1797947875636",
+      "sourceId": "oghub-meta-database",
+      "sourceName": "OGHub community meta settings database",
+      "sourceUrl": "https://www.oghub.fr/en/game/the-crew/motorfest/pro-settings/metas",
+      "status": "needs-review",
+      "detectedAt": "2026-12-22T13:57:54.690Z",
+      "reason": "Source content changed. This may indicate new cars, balance changes, a revised ranking or unrelated page edits.",
+      "excerpt": "Metas | OGHub Sign In News Games Community Maps OGBridge Mods Creators Partners Sign In The Crew Motorfest Pro Settings Metas Meta Settings Database Find optimal configurations for The Crew Motorfest Total Metas 0 Total Settings 0 Vehicles 0 Filters Gamemodes Select gamemodes Vehicles Search vehicle... Category Select category Searching... OGHub The best of The Crew, Test Drive Unlimited, ATS and ETS2. OGHub Welcome tour News Games Maps Creators Partners About Developers OGHub projects Giveaways Bots Creator program Legal Legal Notice Terms Privacy Cookies © 2018- 2026 OGHub v 4.10.2 · Giveaways rebuilt and a new dashboard"
     }
   ],
   "note": "Created by the daily source watcher; source changes are queued for human review.",
-  "lastAttemptAt": "2026-12-21T15:13:44.802Z",
-  "lastSuccessfulCheckAt": "2026-12-21T15:13:44.802Z",
+  "lastAttemptAt": "2026-12-22T13:57:54.690Z",
+  "lastSuccessfulCheckAt": "2026-12-22T13:57:54.690Z",
   "lastCheckStatus": "partial",
   "lastCheckSummary": {
     "status": "partial",
     "sourcesConfigured": 4,
     "sourcesFetched": 2,
     "sourcesFailed": 2,
-    "newOrChangedSources": 2
+    "newOrChangedSources": 1
   }
 }
