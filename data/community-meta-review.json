@@ -4,7 +4,7 @@
     "gamescout-season-meta": {
       "name": "Game Scout Season 11 community comparison",
       "url": "https://game-scout.app/articles/game-tips/the-crew-motorfest/best-cars",
-      "lastCheckedAt": "2026-12-27T13:13:14.075Z",
+      "lastCheckedAt": "2026-12-28T16:34:55.982Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 429"
     },
@@ -12,7 +12,7 @@
       "name": "Steam Community player meta guide",
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3720150033",
       "hash": "ad38ac20beff30f26bbe92384374054590c54446c585770412aed3342917a96a",
-      "lastCheckedAt": "2026-12-27T13:13:14.075Z",
+      "lastCheckedAt": "2026-12-28T16:34:55.982Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
@@ -22,7 +22,7 @@
       "name": "OGHub community meta settings database",
       "url": "https://www.oghub.fr/en/game/the-crew/motorfest/pro-settings/metas",
       "hash": "661fc99c96ba7fe9ffba85f8acfe105229e95de22babd21b3b24df8216e9cf7b",
-      "lastCheckedAt": "2026-12-27T13:13:14.075Z",
+      "lastCheckedAt": "2026-12-28T16:34:55.982Z",
       "lastFetchStatus": "success",
       "lastError": null,
       "firstSeenAt": "2026-12-03T15:20:24.384Z",
@@ -31,7 +31,7 @@
     "reddit-grand-race": {
       "name": "The Crew subreddit Grand Race meta discussions",
       "url": "https://www.reddit.com/r/The_Crew/search.rss?q=grand%20race%20meta&restrict_sr=1&sort=new&t=month",
-      "lastCheckedAt": "2026-12-27T13:13:14.075Z",
+      "lastCheckedAt": "2026-12-28T16:34:55.982Z",
       "lastFetchStatus": "failed",
       "lastError": "HTTP 404"
     }
@@ -249,8 +249,8 @@
     }
   ],
   "note": "Created by the daily source watcher; source changes are queued for human review.",
-  "lastAttemptAt": "2026-12-27T13:13:14.075Z",
-  "lastSuccessfulCheckAt": "2026-12-27T13:13:14.075Z",
+  "lastAttemptAt": "2026-12-28T16:34:55.982Z",
+  "lastSuccessfulCheckAt": "2026-12-28T16:34:55.982Z",
   "lastCheckStatus": "partial",
   "lastCheckSummary": {
     "status": "partial",
